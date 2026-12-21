@@ -1,43 +1,50 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* ------------------------------------------------------------------
+   Synergionix design tokens
+   Ink navy · warm paper · precision blue · muted brass
+------------------------------------------------------------------ */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 220 13% 18%;
+    --background: 40 24% 96%;
+    --foreground: 215 42% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 13% 18%;
+    --card-foreground: 215 42% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 13% 18%;
+    --popover-foreground: 215 42% 12%;
 
-    --primary: 214 84% 56%;
-    --primary-foreground: 0 0% 98%;
+    --primary: 221 76% 48%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 220 13% 18%;
+    --secondary: 40 18% 92%;
+    --secondary-foreground: 215 42% 12%;
 
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 40 18% 93%;
+    --muted-foreground: 215 14% 38%;
 
-    --accent: 210 40% 96%;
-    --accent-foreground: 220 13% 18%;
+    --accent: 35 38% 42%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 72% 44%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 214 84% 56%;
+    --border: 215 18% 84%;
+    --input: 215 18% 80%;
+    --ring: 221 76% 48%;
 
-    --radius: 0.5rem;
+    --radius: 0.25rem;
+
+    --ink: 215 46% 10%;
+    --ink-soft: 215 36% 16%;
+    --paper: 40 24% 96%;
+    --paper-deep: 40 18% 92%;
+    --brass: 35 38% 42%;
+    --line: 215 18% 84%;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -48,127 +55,274 @@ All colors MUST be HSL.
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    font-size: 16px;
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    line-height: 1.3;
-    font-weight: 600;
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply text-foreground font-sans font-bold;
+    text-wrap: balance;
   }
 
   h1 {
-    font-size: clamp(1.75rem, 4vw, 2.25rem);
-    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
   }
 
   h2 {
-    font-size: clamp(1.5rem, 3vw, 1.875rem);
-    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
   }
 
   h3 {
-    font-size: clamp(1.25rem, 2.5vw, 1.5rem);
-    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
   }
 
   p {
-    font-size: clamp(0.875rem, 2vw, 1rem);
-    line-height: 1.6;
+    text-wrap: pretty;
   }
 
-  /* Smooth scrolling */
-  html {
-    scroll-behavior: smooth;
+  ::selection {
+    background: hsl(var(--primary));
+    color: #fff;
   }
 
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
+  :focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 3px;
   }
 
-  ::-webkit-scrollbar-track {
-    @apply bg-gray-100;
+  img,
+  svg {
+    flex-shrink: 0;
   }
 
-  ::-webkit-scrollbar-thumb {
-    @apply bg-gray-300 rounded-full;
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
   }
 
-  ::-webkit-scrollbar-thumb:hover {
-    @apply bg-gray-400;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
 @layer components {
-  .gradient-text {
-    @apply bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent;
+  .container-shell {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
   }
 
-  .section-padding {
-    @apply py-12 md:py-16 lg:py-20;
+  .section-y {
+    @apply py-20 md:py-28 lg:py-32;
   }
 
-  .container-padding {
-    @apply px-4 sm:px-6 lg:px-8;
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-primary;
   }
 
-  .hover-lift {
-    @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-xl;
+  .eyebrow-brass {
+    @apply inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-accent;
   }
 
-  .btn-primary {
-    @apply bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-medium transition-all duration-300 hover:shadow-lg hover:scale-105 text-sm sm:text-base;
+  .eyebrow-light {
+    @apply inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-blue-300;
   }
 
-  .btn-secondary {
-    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-medium transition-all duration-300 border border-border text-sm sm:text-base;
+  .display {
+    font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    letter-spacing: -0.015em;
   }
 
-  /* Responsive text utilities */
-  .text-responsive-sm {
-    font-size: clamp(0.75rem, 1.5vw, 0.875rem);
+  .display-italic {
+    font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
   }
 
-  .text-responsive-base {
-    font-size: clamp(0.875rem, 2vw, 1rem);
+  .surface-ink {
+    background-color: hsl(var(--ink));
+    color: #f1efe9;
   }
 
-  .text-responsive-lg {
-    font-size: clamp(1rem, 2.5vw, 1.125rem);
+  .muted-ink {
+    color: rgba(233, 231, 226, 0.68);
   }
 
-  .text-responsive-xl {
-    font-size: clamp(1.125rem, 3vw, 1.25rem);
+  .muted-ink-strong {
+    color: rgba(240, 238, 232, 0.86);
   }
 
-  /* Ensure images are responsive */
-  img {
-    max-width: 100%;
-    height: auto;
+  .hairline-ink {
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .card-paper {
+    @apply border border-border bg-white;
+  }
+
+  .field-label {
+    @apply mb-2 block text-[13px] font-semibold text-foreground;
+  }
+
+  .field-input {
+    @apply h-12 w-full rounded-[3px] border border-input bg-white px-3.5 text-[15px] text-foreground placeholder:text-slate-400 transition-colors focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30;
+  }
+
+  .legal-prose h2 {
+    @apply mt-12 mb-3 text-xl font-bold tracking-tight text-foreground first:mt-0;
+  }
+
+  .legal-prose p {
+    @apply mb-4 text-[15px] leading-relaxed text-muted-foreground;
+  }
+
+  .legal-prose ul {
+    @apply mb-4 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-muted-foreground;
+  }
+
+  .legal-prose a {
+    @apply font-medium text-primary underline underline-offset-4 hover:text-primary/80;
+  }
+
+  .skip-link {
+    @apply fixed left-4 top-4 z-[100] -translate-y-24 rounded-[3px] bg-primary px-4 py-2 text-sm font-semibold text-white transition-transform focus:translate-y-0;
   }
 }
 
-/* Additional responsive utilities */
-@media (max-width: 640px) {
-  .section-padding {
-    @apply py-8;
+@layer utilities {
+  .bg-grid-light {
+    background-image:
+      linear-gradient(to right, rgba(11, 23, 38, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(11, 23, 38, 0.055) 1px, transparent 1px);
+    background-size: 44px 44px;
   }
-  
-  .container-padding {
-    @apply px-4;
+
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .bg-blueprint {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 88px 88px, 88px 88px, 22px 22px, 22px 22px;
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out both;
+  }
+
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .text-shadow-none {
+    text-shadow: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+    width: 100%;
+  }
+
+  .marquee-track .marquee-list[aria-hidden="true"] {
+    display: none;
+  }
+
+  .marquee-track .marquee-list {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    padding-right: 0;
   }
 }

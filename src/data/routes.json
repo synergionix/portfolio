@@ -1,0 +1,149 @@
+[
+  {
+    "path": "/",
+    "title": "Synergionix Technologies | Enterprise Technology Consulting",
+    "description": "Synergionix helps enterprises modernise SAP landscapes, migrate to Google Cloud, strengthen AI governance and information security, and deliver technology transformation with vetted partners.",
+    "changefreq": "weekly",
+    "priority": 1.0
+  },
+  {
+    "path": "/about/",
+    "title": "About Synergionix | Enterprise Technology Consulting",
+    "description": "Meet Synergionix Technologies: senior practitioners in SAP transformation, Google Cloud migration, applied AI and ISO 27001 / ISO 42001 compliance, supported by vetted partners.",
+    "changefreq": "monthly",
+    "priority": 0.8
+  },
+  {
+    "path": "/services/",
+    "title": "Enterprise Technology Services | Synergionix",
+    "description": "Explore Synergionix services: AI and agentic AI solutions, AI transformation, ISMS compliance, AIMS compliance, SAP ECC to S/4HANA migration and Google Cloud migration.",
+    "changefreq": "monthly",
+    "priority": 0.9
+  },
+  {
+    "path": "/services/sap-s4hana-migration/",
+    "title": "SAP ECC to S/4HANA Migration Services | Synergionix",
+    "description": "Plan your SAP ECC 6.0 to S/4HANA migration with landscape assessment, roadmap, and partner-led delivery through vetted SAP Gold and Silver partners.",
+    "changefreq": "monthly",
+    "priority": 0.9
+  },
+  {
+    "path": "/services/google-cloud-migration/",
+    "title": "Google Cloud Migration Services | Synergionix",
+    "description": "Migrate from on-premises, AWS or Azure to Google Cloud with assessment, landing-zone design, workload migration and FinOps, delivered with premium partners.",
+    "changefreq": "monthly",
+    "priority": 0.9
+  },
+  {
+    "path": "/services/aims-compliance/",
+    "title": "ISO 42001 AIMS Compliance Consulting | Synergionix",
+    "description": "ISO/IEC 42001 AIMS consulting, gap analysis, AI risk and impact assessment, certification support and internal audit training from Synergionix.",
+    "changefreq": "monthly",
+    "priority": 0.8
+  },
+  {
+    "path": "/services/isms-compliance/",
+    "title": "ISO 27001 ISMS Compliance Consulting | Synergionix",
+    "description": "ISO/IEC 27001 ISMS consulting, risk assessment, security policy development, certification readiness and audit training from Synergionix.",
+    "changefreq": "monthly",
+    "priority": 0.8
+  },
+  {
+    "path": "/services/ai-solutions/",
+    "title": "AI & Agentic AI Solutions Implementation | Synergionix",
+    "description": "Custom AI and agentic AI solutions, machine learning deployment, intelligent process automation and AI analytics platforms from Synergionix.",
+    "changefreq": "monthly",
+    "priority": 0.8
+  },
+  {
+    "path": "/services/ai-transformation/",
+    "title": "AI Transformation Consulting & Training | Synergionix",
+    "description": "AI transformation consulting, readiness assessment, adoption strategy, ROI planning, training and change management from Synergionix.",
+    "changefreq": "monthly",
+    "priority": 0.8
+  },
+  {
+    "path": "/case-studies/",
+    "title": "Case Studies | Synergionix",
+    "description": "Explore Synergionix case studies across ISO 42001 AIMS, ISO 27001 ISMS, cloud security and AI-powered information security for enterprise and SaaS organisations.",
+    "changefreq": "monthly",
+    "priority": 0.8
+  },
+  {
+    "path": "/case-studies/global-financial-aims/",
+    "title": "Credit Rating Agency AIMS & ISMS Integration | Synergionix",
+    "description": "Case study: integrated ISO 42001 AIMS and ISO 27001/27017/27018 ISMS rollout for a global credit-rating agency's cloud-based AI services.",
+    "changefreq": "yearly",
+    "priority": 0.7
+  },
+  {
+    "path": "/case-studies/cloud-aims/",
+    "title": "Integrated AIMS & ISMS Rollout for Cloud AI | Synergionix",
+    "description": "Case study: enterprise-wide ISO 42001 AIMS and ISO 27001/27017/27018 ISMS rollout for a global SaaS platform's cloud AI services.",
+    "changefreq": "yearly",
+    "priority": 0.7
+  },
+  {
+    "path": "/case-studies/technology-iso27001/",
+    "title": "Technology Firm ISO 27001 Certification | Synergionix",
+    "description": "Case study: complete ISO 27001 ISMS implementation and first-attempt certification for a fast-growing technology company.",
+    "changefreq": "yearly",
+    "priority": 0.7
+  },
+  {
+    "path": "/case-studies/saas-ai-infosec/",
+    "title": "AI-First Cloud Security for a SaaS Platform | Synergionix",
+    "description": "Case study: AI-powered cloud security platform rollout delivering real-time threat detection, behavioural risk scoring and automated response.",
+    "changefreq": "yearly",
+    "priority": 0.7
+  },
+  {
+    "path": "/contact/",
+    "title": "Contact Synergionix | Start a Conversation",
+    "description": "Contact Synergionix Technologies in Bengaluru about SAP ECC to S/4HANA migration, Google Cloud migration, AI solutions or AIMS and ISMS compliance. Email info@synergionix.com.",
+    "changefreq": "monthly",
+    "priority": 0.8
+  },
+  {
+    "path": "/consultation/",
+    "title": "Schedule a Consultation | Synergionix",
+    "description": "Book a 30–60 minute consultation with Synergionix senior consultants on SAP S/4HANA migration, Google Cloud, AI adoption or ISO 42001 / ISO 27001 compliance.",
+    "changefreq": "monthly",
+    "priority": 0.8
+  },
+  {
+    "path": "/privacy/",
+    "title": "Privacy Policy | Synergionix Technologies",
+    "description": "How Synergionix Technologies collects, uses, shares and protects personal information. Last updated July 10, 2025.",
+    "changefreq": "yearly",
+    "priority": 0.3
+  },
+  {
+    "path": "/terms/",
+    "title": "Terms of Service | Synergionix Technologies",
+    "description": "The terms that govern access to and use of Synergionix Technologies services. Last updated July 10, 2025.",
+    "changefreq": "yearly",
+    "priority": 0.3
+  },
+  {
+    "path": "/cookies/",
+    "title": "Cookie Policy | Synergionix Technologies",
+    "description": "How Synergionix Technologies uses cookies and how you can manage them. Last updated July 10, 2025.",
+    "changefreq": "yearly",
+    "priority": 0.3
+  },
+  {
+    "path": "/data-protection/",
+    "title": "Data Protection Policy | Synergionix Technologies",
+    "description": "Our principles for processing personal data lawfully, fairly and transparently. Last updated July 10, 2025.",
+    "changefreq": "yearly",
+    "priority": 0.3
+  },
+  {
+    "path": "/compliance/",
+    "title": "Compliance Statement | Synergionix Technologies",
+    "description": "Our commitment to regulatory, professional and quality standards. Last updated July 10, 2025.",
+    "changefreq": "yearly",
+    "priority": 0.3
+  }
+]

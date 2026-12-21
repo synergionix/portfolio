@@ -1,317 +1,520 @@
+import { Link, useParams } from "react-router-dom";
+import { ArrowRight, Check, Mail } from "lucide-react";
+import Seo, { breadcrumbSchema } from "@/components/Seo";
+import PageHero from "@/components/common/PageHero";
+import SectionHeading from "@/components/common/SectionHeading";
+import ArrowLink from "@/components/common/ArrowLink";
+import CtaBand from "@/components/common/CtaBand";
+import { CloudMigrationDiagram, SapTimelineDiagram } from "@/components/visuals/Diagrams";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { getRelatedServices, getService } from "@/content/services";
+import { site } from "@/content/site";
 
-import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Shield, Brain, TrendingUp, CheckCircle, Clock, Users, ShieldCheck, BrainCircuit } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
-import { useEffect } from 'react';
-
-const ServiceDetail = () => {
+export default function ServiceDetail() {
   const { id } = useParams();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const services = {
-    'aims-compliance': {
-      icon: ShieldCheck,
-      title: 'AIMS Compliance Consulting & Audit Training',
-      description: 'Comprehensive AIMS (Artificial Intelligence Management System) compliance consulting with expert audit training programs. We help organizations achieve and maintain compliance while building internal audit capabilities.',
-      image: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=1200&q=80',
-      overview: 'Our AIMS compliance services provide end-to-end support for organizations seeking to implement, maintain, or enhance their Artificial Intelligence Management System compliance. We combine deep regulatory expertise with practical implementation experience to deliver sustainable compliance solutions.',
-      features: [
-        'Gap analysis and compliance assessment',
-        'Implementation roadmap development', 
-        'Staff training and certification programs',
-        'Internal audit capability building',
-        'Continuous monitoring frameworks'
-      ],
-      benefits: [
-        'Regulatory compliance assurance',
-        'Reduced compliance costs',
-        'Enhanced information security',
-        'Improved audit readiness',
-        'Streamlined processes'
-      ],
-      process: [
-        'Initial compliance assessment and gap analysis',
-        'Development of tailored implementation roadmap',
-        'Policy and procedure development',
-        'Staff training and capability building',
-        'Implementation support and monitoring',
-        'Ongoing compliance maintenance'
-      ],
-      deliverables: [
-        'Compliance assessment report',
-        'Implementation roadmap',
-        'Policy and procedure documentation',
-        'Training materials and programs',
-        'Audit tools and templates',
-        'Ongoing support framework'
-      ]
-    },
-    'isms-compliance': {
-      icon: ShieldCheck,
-      title: 'ISMS Compliance Consulting & Audit Training',
-      description: 'Expert Information Security Management System (ISMS) consulting services aligned with ISO 27001 standards. Our comprehensive approach ensures robust information security governance.',
-      image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
-      overview: 'Our ISMS consulting services help organizations establish, implement, and maintain effective Information Security Management Systems in accordance with ISO 27001 standards. We provide comprehensive support from initial planning through certification and ongoing maintenance.',
-      features: [
-        'ISO 27001 implementation and certification',
-        'Risk assessment and management',
-        'Security policy development',
-        'ISMS audit training programs',
-        'Incident response planning'
-      ],
-      benefits: [
-        'ISO 27001 certification readiness',
-        'Enhanced information security posture',
-        'Reduced security risks',
-        'Improved stakeholder confidence',
-        'Competitive advantage'
-      ],
-      process: [
-        'Security risk assessment and analysis',
-        'ISMS framework design and development',
-        'Security controls implementation',
-        'Staff training and awareness programs',
-        'Internal audit preparation',
-        'Certification support and maintenance'
-      ],
-      deliverables: [
-        'Information security risk assessment',
-        'ISMS documentation suite',
-        'Security policies and procedures',
-        'Training programs and materials',
-        'Audit checklists and templates',
-        'Certification roadmap'
-      ]
-    },
-    'ai-solutions': {
-      icon: BrainCircuit,
-      title: 'AI & Agentic AI Solutions Implementation',
-      description: 'Cutting-edge AI and Agentic AI solutions designed for specific business use cases. We implement intelligent systems that automate processes and enhance decision-making capabilities.',
-      image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80',
-      overview: 'Our AI solutions services focus on implementing practical, business-focused artificial intelligence and agentic AI systems that deliver measurable value. We specialize in custom AI development, machine learning deployment, and intelligent automation solutions.',
-      features: [
-        'Custom AI solution development',
-        'Agentic AI system implementation',
-        'Machine learning model deployment',
-        'Process automation solutions',
-        'AI-powered analytics platforms'
-      ],
-      benefits: [
-        'Automated decision-making',
-        'Improved operational efficiency',
-        'Enhanced customer experiences',
-        'Data-driven insights',
-        'Competitive advantage'
-      ],
-      process: [
-        'Business requirements analysis',
-        'AI solution design and architecture',
-        'Model development and training',
-        'System integration and deployment',
-        'Performance monitoring and optimization',
-        'Ongoing maintenance and support'
-      ],
-      deliverables: [
-        'AI solution architecture',
-        'Custom AI models and algorithms',
-        'Integration frameworks',
-        'Performance dashboards',
-        'Training and documentation',
-        'Support and maintenance plans'
-      ]
-    },
-    'ai-transformation': {
-      icon: TrendingUp,
-      title: 'AI Transformation Training & Consulting',
-      description: 'Strategic consulting services to guide businesses through AI adoption and digital transformation. We help organizations leverage AI technologies for competitive advantage.',
-      image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80',
-      overview: 'Our AI transformation consulting helps organizations navigate the complex journey of AI adoption. We provide strategic guidance, change management support, and practical roadmaps for successful AI implementation across your organization.',
-      features: [
-        'AI readiness assessment',
-        'Digital transformation strategy',
-        'Change management support',
-        'ROI optimization planning',
-        'AI Technology training & integration consulting'
-      ],
-      benefits: [
-        'Strategic AI adoption roadmap',
-        'Reduced implementation risks',
-        'Maximized ROI on AI investments',
-        'Enhanced organizational capabilities',
-        'Future-ready business model'
-      ],
-      process: [
-        'Organizational AI readiness assessment',
-        'Strategic transformation planning',
-        'Change management and training',
-        'Pilot project implementation',
-        'Scaling and optimization',
-        'Continuous improvement'
-      ],
-      deliverables: [
-        'AI readiness assessment report',
-        'Transformation strategy document',
-        'Implementation roadmap',
-        'Change management plan',
-        'Training programs',
-        'Success metrics framework'
-      ]
-    }
-  };
-
-  const service = services[id as keyof typeof services];
+  const service = getService(id);
 
   if (!service) {
     return (
-      <div className="min-h-screen">
-        <Header />
-        <div className="container mx-auto container-padding py-20">
-          <h1 className="text-2xl font-bold">Service Not Found</h1>
-          <Link to="/">
-            <Button className="mt-4" onClick={scrollToTop}>Return Home</Button>
-          </Link>
-        </div>
-        <Footer />
-      </div>
+      <>
+        <Seo
+          title="Service not found | Synergionix"
+          description="The service page you requested could not be found."
+          path="/services/"
+          noindex
+        />
+        <section className="section-y bg-paper">
+          <div className="container-shell max-w-2xl">
+            <p className="eyebrow">Service Not Found</p>
+            <h1 className="mt-4 text-4xl font-extrabold tracking-[-0.04em] text-ink">
+              We could not find that service.
+            </h1>
+            <p className="mt-4 text-muted-foreground">
+              The page may have moved. Explore our full service portfolio or contact the team and we
+              will point you in the right direction.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link
+                to="/services/"
+                className="inline-flex h-11 items-center gap-2 rounded-[3px] bg-primary px-5 text-sm font-bold text-white hover:bg-blue-600"
+              >
+                View All Services
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/contact/"
+                className="inline-flex h-11 items-center rounded-[3px] border border-border bg-white px-5 text-sm font-bold text-ink hover:border-ink/40"
+              >
+                Contact Us
+              </Link>
+            </div>
+          </div>
+        </section>
+      </>
     );
   }
 
+  const Icon = service.icon;
+  const related = getRelatedServices(service);
+  const path = `/services/${service.slug}/`;
+  const crumbs = [
+    { name: "Home", href: "/" },
+    { name: "Services", href: "/services/" },
+    { name: service.name, href: path },
+  ];
+
+  const serviceSchema = {
+    "@type": "Service",
+    "@id": `${site.url}${path}#service`,
+    name: service.name,
+    serviceType: service.navLabel,
+    description: service.metaDescription,
+    provider: { "@id": `${site.url}/#organization` },
+    url: `${site.url}${path}`,
+    isPartOf: { "@id": `${site.url}/#website` },
+  };
+
+  const faqSchema = {
+    "@type": "FAQPage",
+    "@id": `${site.url}${path}#faq`,
+    mainEntity: service.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
+  const webPageSchema = {
+    "@type": "WebPage",
+    "@id": `${site.url}${path}#webpage`,
+    url: `${site.url}${path}`,
+    name: service.metaTitle,
+    description: service.metaDescription,
+    isPartOf: { "@id": `${site.url}/#website` },
+    about: { "@id": `${site.url}/#organization` },
+    mainEntity: { "@id": `${site.url}${path}#service` },
+    inLanguage: "en",
+  };
+
   return (
-    <div className="min-h-screen">
-      <Header />
-      
-      <main className="pt-20">
-        {/* Hero Section */}
-        <section className="relative h-96 overflow-hidden">
-          <img 
-            src={service.image}
-            alt={service.title}
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center">
-            <div className="container mx-auto container-padding">
-              <div className="max-w-4xl">
-                <div className="inline-flex p-3 rounded-xl bg-primary mb-4">
-                  <service.icon className="h-8 w-8 text-white" />
-                </div>
-                <h1 className="text-4xl font-bold text-white mb-4">{service.title}</h1>
-                <p className="text-xl text-gray-200">{service.description}</p>
-              </div>
-            </div>
-          </div>
-        </section>
+    <>
+      <Seo
+        title={service.metaTitle}
+        description={service.metaDescription}
+        path={path}
+        schema={[webPageSchema, serviceSchema, breadcrumbSchema(crumbs), faqSchema]}
+      />
 
-        {/* Content */}
-        <section className="section-padding">
-          <div className="container mx-auto container-padding">
-            <div className="max-w-4xl mx-auto">
-              <Link to="/" className="inline-flex items-center text-primary hover:underline mb-8" onClick={scrollToTop}>
-                <ArrowLeft className="h-4 w-4 mr-2" />
-                Back to Home
+      <PageHero
+        tone="ink"
+        eyebrow={service.eyebrow}
+        title={service.name}
+        intro={service.summary}
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "Services", href: "/services/" },
+          { label: service.name },
+        ]}
+        aside={
+          <div className="border border-white/15 bg-white/[0.04] p-6 sm:p-7">
+            <div className="flex items-center justify-between gap-4">
+              <span className="flex h-11 w-11 items-center justify-center border border-blue-300/30 bg-blue-400/10 text-blue-200">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+                Independent Offering
+              </span>
+            </div>
+            <p className="mt-5 text-[10px] font-bold uppercase tracking-[0.22em] text-blue-300">
+              At a Glance
+            </p>
+            <ul className="mt-3 space-y-3">
+              {service.heroPoints.map((point) => (
+                <li key={point} className="flex items-start gap-2.5 text-[13.5px] leading-snug text-white/80">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-300" aria-hidden="true" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 flex flex-col gap-2.5 border-t border-white/10 pt-5">
+              <Link
+                to="/contact/"
+                className="group inline-flex h-11 items-center justify-center gap-2 rounded-[3px] bg-primary px-5 text-[13px] font-bold text-white transition-colors hover:bg-blue-500"
+              >
+                Discuss This Service
+                <ArrowRight
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
+              <Link
+                to="/consultation/"
+                className="inline-flex h-11 items-center justify-center rounded-[3px] border border-white/20 px-5 text-[13px] font-bold text-white transition-colors hover:border-white/45 hover:bg-white/5"
+              >
+                Book a Consultation
+              </Link>
+            </div>
+          </div>
+        }
+      />
 
-              {/* Overview */}
-              <div className="mb-12">
-                <h2 className="text-2xl font-bold mb-4">Service Overview</h2>
-                <p className="text-lg text-muted-foreground leading-relaxed">{service.overview}</p>
-              </div>
+      {/* Challenge */}
+      <section className="section-y bg-paper">
+        <div className="container-shell grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <p className="eyebrow">The Challenge</p>
+            <h2 className="mt-5 text-[clamp(2rem,3.8vw,3.2rem)] font-extrabold leading-[1.07] tracking-[-0.04em] text-ink">
+              {service.challenge.title}
+            </h2>
+            <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
+              {service.challenge.intro}
+            </p>
+            <div className="mt-7 border-l-2 border-primary bg-white p-5">
+              <p className="text-[13px] font-semibold leading-relaxed text-foreground/80">
+                {service.tagline}
+              </p>
+            </div>
+            <figure className="mt-7 overflow-hidden border border-border bg-white">
+              <img
+                src={service.image}
+                alt={service.imageAlt}
+                loading="eager"
+                decoding="async"
+                className="aspect-[16/10] w-full object-cover"
+              />
+            </figure>
+          </div>
 
-              {/* Features & Benefits */}
-              <div className="grid md:grid-cols-2 gap-8 mb-12">
+          <div className="lg:col-span-7">
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+              What We Typically See
+            </p>
+            <ul className="mt-4 border-t border-border">
+              {service.challenge.points.map((point, index) => (
+                <li
+                  key={point}
+                  className="grid grid-cols-[34px_1fr] gap-4 border-b border-border py-4 text-[14px] leading-relaxed text-foreground/80 sm:grid-cols-[44px_1fr]"
+                >
+                  <span className="pt-0.5 text-[11px] font-bold tracking-[0.16em] text-primary">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Capabilities */}
+      <section className="border-y border-border bg-white">
+        <div className="container-shell section-y">
+          <SectionHeading
+            eyebrow="What We Do"
+            title={
+              <>
+                Capabilities That Move the Programme{" "}
+                <span className="display-italic font-normal text-primary">Forward.</span>
+              </>
+            }
+            intro={service.description}
+          />
+
+          <div className="mt-11 grid gap-x-10 gap-y-0 md:grid-cols-2">
+            {service.capabilities.map((capability, index) => (
+              <div
+                key={capability.title}
+                className="grid grid-cols-[36px_1fr] gap-4 border-t border-border py-6 sm:grid-cols-[46px_1fr]"
+              >
+                <span className="pt-1 text-[11px] font-bold tracking-[0.16em] text-primary">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <div>
-                  <h3 className="text-xl font-bold mb-4">Key Features</h3>
-                  <ul className="space-y-3">
-                    {service.features.map((feature, index) => (
-                      <li key={index} className="flex items-start space-x-3">
-                        <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold mb-4">Benefits</h3>
-                  <ul className="space-y-3">
-                    {service.benefits.map((benefit, index) => (
-                      <li key={index} className="flex items-start space-x-3">
-                        <CheckCircle className="h-5 w-5 text-blue-500 mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">{benefit}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <h3 className="text-[1.12rem] font-bold leading-snug tracking-[-0.02em] text-ink">
+                    {capability.title}
+                  </h3>
+                  <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
+                    {capability.description}
+                  </p>
                 </div>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-              {/* Process */}
-              <div className="mb-12">
-                <h2 className="text-2xl font-bold mb-6 flex items-center">
-                  <Clock className="h-6 w-6 mr-2 text-primary" />
-                  Our Process
+      {/* Migration scenarios (GCP) */}
+      {service.scenarios && (
+        <section className="section-y bg-paper">
+          <div className="container-shell">
+            <SectionHeading
+              eyebrow="Migration Scenarios"
+              title={
+                <>
+                  Wherever You Are Starting From, the Destination Is{" "}
+                  <span className="display-italic font-normal text-primary">Google Cloud.</span>
+                </>
+              }
+              intro="The migration path changes with your source environment, workload profile and operating model. These are the scenarios we structure most often."
+            />
+            <div className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+              {service.scenarios.map((scenario, index) => (
+                <article key={scenario.title} className="bg-white p-6 sm:p-7">
+                  <span className="text-[11px] font-bold tracking-[0.16em] text-primary">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-3 text-[1.15rem] font-bold leading-snug tracking-[-0.02em] text-ink">
+                    {scenario.title}
+                  </h3>
+                  <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
+                    {scenario.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Callout: SAP / GCP delivery or maintenance */}
+      {service.callout && (
+        <section className="border-y border-border bg-paper">
+          <div className="container-shell section-y">
+            <div className="grid gap-10 lg:grid-cols-12 lg:gap-12 lg:items-start">
+              <div className="lg:col-span-5">
+                <p className="eyebrow">{service.callout.eyebrow}</p>
+                <h2 className="mt-5 text-[clamp(1.9rem,3.5vw,2.9rem)] font-extrabold leading-[1.08] tracking-[-0.04em] text-ink">
+                  {service.callout.title}
                 </h2>
-                <div className="grid gap-4">
-                  {service.process.map((step, index) => (
-                    <div key={index} className="flex items-start space-x-4 p-4 bg-gray-50 rounded-lg">
-                      <div className="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold flex-shrink-0">
-                        {index + 1}
-                      </div>
-                      <span className="text-muted-foreground">{step}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Deliverables */}
-              <div className="mb-12">
-                <h2 className="text-2xl font-bold mb-6 flex items-center">
-                  <Users className="h-6 w-6 mr-2 text-primary" />
-                  Deliverables
-                </h2>
-                <div className="grid md:grid-cols-2 gap-4">
-                  {service.deliverables.map((deliverable, index) => (
-                    <div key={index} className="flex items-start space-x-3 p-4 bg-blue-50 rounded-lg">
-                      <CheckCircle className="h-5 w-5 text-blue-500 mt-0.5 flex-shrink-0" />
-                      <span className="text-muted-foreground">{deliverable}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* CTA */}
-              <div className="bg-gradient-to-r from-primary/10 to-blue-500/10 rounded-2xl p-8 text-center">
-                <h3 className="text-2xl font-bold mb-4">Ready to Get Started?</h3>
-                <p className="text-muted-foreground mb-6">
-                  Contact us today to discuss how this service can benefit your organization.
+                <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
+                  {service.callout.body}
                 </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Link to="/consultation">
-                    <Button className="btn-primary" onClick={scrollToTop}>
-                      Schedule Consultation
-                    </Button>
-                  </Link>
-                  {/* <Link to="/resources"> */}
-                    <Button variant="outline" className="btn-secondary" disabled onClick={scrollToTop}>
-                      Resources
-                    </Button>
-                  {/* </Link> */}
-                </div>
+                {service.callout.points && (
+                  <ul className="mt-6 space-y-3 border-t border-border pt-5">
+                    {service.callout.points.map((point) => (
+                      <li key={point} className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-foreground/80">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {service.callout.note && (
+                  <p className="mt-5 border-l-2 border-accent/70 bg-white p-4 text-[12px] leading-relaxed text-muted-foreground">
+                    {service.callout.note}
+                  </p>
+                )}
+              </div>
+              <div className="lg:col-span-7">
+                {service.slug === "sap-s4hana-migration" ? (
+                  <SapTimelineDiagram />
+                ) : service.slug === "google-cloud-migration" ? (
+                  <CloudMigrationDiagram />
+                ) : null}
               </div>
             </div>
           </div>
         </section>
-      </main>
+      )}
 
-      <Footer />
-    </div>
+      {/* Approach */}
+      <section className="section-y bg-white">
+        <div className="container-shell">
+          <SectionHeading
+            eyebrow="How We Work"
+            title={service.approach.title}
+            intro={service.approach.intro}
+          />
+
+          <ol className="mt-11 grid gap-x-8 gap-y-9 md:grid-cols-2 lg:grid-cols-3">
+            {service.approach.phases.map((phase) => (
+              <li key={phase.number} className="border-t border-border pt-5">
+                <span className="text-[11px] font-bold tracking-[0.18em] text-primary">
+                  {phase.number}
+                </span>
+                <h3 className="mt-3 text-[1.2rem] font-bold tracking-[-0.02em] text-ink">
+                  {phase.title}
+                </h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
+                  {phase.description}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Outcomes + deliverables */}
+      <section className="border-y border-border bg-paper">
+        <div className="container-shell section-y">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-6">
+              <p className="eyebrow">Business Outcomes</p>
+              <h2 className="mt-5 text-[clamp(1.9rem,3.5vw,2.9rem)] font-extrabold leading-[1.08] tracking-[-0.04em] text-ink">
+                What Changes for Your{" "}
+                <span className="display-italic font-normal text-primary">Organisation.</span>
+              </h2>
+              <ul className="mt-7 space-y-4">
+                {service.outcomes.map((outcome) => (
+                  <li key={outcome} className="flex items-start gap-3 text-[15px] leading-relaxed text-foreground/80">
+                    <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center border border-primary/25 bg-primary/[0.06] text-primary">
+                      <Check className="h-3 w-3" aria-hidden="true" />
+                    </span>
+                    {outcome}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="border border-border bg-white p-7 sm:p-8">
+                <p className="eyebrow">Typical Deliverables</p>
+                <ul className="mt-5 divide-y divide-border">
+                  {service.deliverables.map((deliverable) => (
+                    <li
+                      key={deliverable}
+                      className="flex items-start gap-3 py-3 text-[14px] leading-snug text-foreground/80"
+                    >
+                      <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                      {deliverable}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-12 border-t border-border pt-7">
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+              Frameworks, Platforms and Technologies
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {service.technologies.map((technology) => (
+                <span
+                  key={technology}
+                  className="border border-border bg-white px-3 py-1.5 text-[12px] font-semibold text-foreground/75"
+                >
+                  {technology}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQs */}
+      <section className="section-y bg-white">
+        <div className="container-shell grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <p className="eyebrow">Frequently Asked</p>
+            <h2 className="mt-5 text-[clamp(1.9rem,3.5vw,2.9rem)] font-extrabold leading-[1.08] tracking-[-0.04em] text-ink">
+              Questions Worth Asking{" "}
+              <span className="display-italic font-normal text-primary">Early.</span>
+            </h2>
+            <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
+              Have a question that is not covered here? Email{" "}
+              <a
+                href={`mailto:${site.email}`}
+                className="font-semibold text-primary hover:underline"
+              >
+                {site.email}
+              </a>{" "}
+              and we will respond directly.
+            </p>
+            <a
+              href={`mailto:${site.email}`}
+              className="mt-5 inline-flex items-center gap-2 text-[13px] font-bold text-primary hover:text-ink"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              Ask a Question
+            </a>
+          </div>
+
+          <div className="lg:col-span-8">
+            <Accordion type="single" collapsible className="border-t border-border">
+              {service.faqs.map((faq, index) => (
+                <AccordionItem key={faq.question} value={`faq-${index}`} className="border-b border-border">
+                  <AccordionTrigger className="py-5 text-left text-[15px] font-bold tracking-[-0.01em] text-ink hover:no-underline [&>svg]:text-primary">
+                    {faq.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-5 pr-6 text-[14px] leading-relaxed text-muted-foreground">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </div>
+      </section>
+
+      {/* Related services */}
+      {related.length > 0 && (
+        <section className="border-t border-border bg-paper">
+          <div className="container-shell section-y">
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <SectionHeading
+                eyebrow="Connected Capabilities"
+                title={
+                  <>
+                    Often Considered{" "}
+                    <span className="display-italic font-normal text-primary">Together.</span>
+                  </>
+                }
+              />
+              <div className="shrink-0 pb-1">
+                <ArrowLink to="/services/">View All Services</ArrowLink>
+              </div>
+            </div>
+
+            <div className="mt-10 grid gap-px border border-border bg-border md:grid-cols-3">
+              {related.map((item) => {
+                const RelatedIcon = item.icon;
+                return (
+                  <Link
+                    key={item.slug}
+                    to={`/services/${item.slug}/`}
+                    className="group flex flex-col bg-white p-6 transition-colors hover:bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary sm:p-7"
+                  >
+                    <div className="flex items-center justify-between">
+                      <RelatedIcon className="h-5 w-5 text-primary" aria-hidden="true" />
+                      <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+                        {item.eyebrow}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 text-[1.2rem] font-bold leading-snug tracking-[-0.025em] text-ink transition-colors group-hover:text-primary">
+                      {item.name}
+                    </h3>
+                    <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
+                      {item.summary}
+                    </p>
+                    <span className="mt-auto inline-flex items-center gap-2 pt-6 text-[12px] font-bold text-primary">
+                      Explore Service
+                      <ArrowRight
+                        className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <CtaBand
+        eyebrow={service.eyebrow}
+        heading={`Let's Talk About Your ${service.navLabel} Priorities.`}
+        body="Share where you are today and what you need to achieve. We will help you frame the problem, test the options and decide on a practical next step."
+      />
+    </>
   );
-};
-
-export default ServiceDetail;
+}

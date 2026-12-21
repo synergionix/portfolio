@@ -6,7 +6,8 @@
   "homepage": "https://synergionix.github.io/portfolio",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "typecheck": "tsc -b",
+    "build": "vite build && node scripts/postbuild.mjs",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist",
     "build:dev": "vite build --mode development",
